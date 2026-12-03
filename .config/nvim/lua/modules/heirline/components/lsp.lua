@@ -8,7 +8,7 @@ M.LSPActive = {
     condition = conditions.lsp_attached,
     update = { 'LspAttach', 'LspDetach' },
 
-    provider = ' [LSP]',
+    provider = '  [LSP] ',
 
     hl = { fg = 'green', bold = true },
 }
