@@ -52,15 +52,15 @@ end)
 -- end, { desc = "vim.lsp.buf.selection_range('inner')" })
 
 -- Neovim >= 0.12 New added keymap
-vim.keymap.set({ 'x' }, '[n', function()
+key_set({ 'x' }, '[n', function()
     require('vim.treesitter._select').select_prev(vim.v.count1)
 end, { desc = 'Select previous treesitter node' })
 
-vim.keymap.set({ 'x' }, ']n', function()
+key_set({ 'x' }, ']n', function()
     require('vim.treesitter._select').select_next(vim.v.count1)
 end, { desc = 'Select next treesitter node' })
 
-vim.keymap.set({ 'x', 'o' }, 'an', function()
+key_set({ 'x', 'o' }, 'an', function()
     if vim.treesitter.get_parser(nil, nil, { error = false }) then
         require('vim.treesitter._select').select_parent(vim.v.count1)
     else
@@ -68,7 +68,7 @@ vim.keymap.set({ 'x', 'o' }, 'an', function()
     end
 end, { desc = 'Select parent treesitter node or outer incremental lsp selections' })
 
-vim.keymap.set({ 'x', 'o' }, 'in', function()
+key_set({ 'x', 'o' }, 'in', function()
     if vim.treesitter.get_parser(nil, nil, { error = false }) then
         require('vim.treesitter._select').select_child(vim.v.count1)
     else
